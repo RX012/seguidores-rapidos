@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguidores Rápido</title>
+    <meta name="description" content="Compre seguidores e curtidas para Instagram.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #e8ecf2;
+            color: #333;
+            padding-top: 50px;
+        }
+
+        /* === BANNER === */
+        .banner {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* === HEADER === */
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 16px;
+            position: fixed; top: 34px; left: 0; right: 0; z-index: 9998;
+        }
+        .header-inner {
+            max-width: 1000px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-weight: 700; font-size: 18px; color: #333;
+            text-decoration: none; display: flex; align-items: center; gap: 6px;
+        }
+        .logo i { color: #7c3aed; }
+        .logo span { color: #7c3aed; }
+        .nav-links { display: flex; gap: 10px; align-items: center; }
+        .nav-links a {
+            font-size: 13px; color: #555; text-decoration: none;
+            padding: 6px 12px; border-radius: 6px; font-weight: 500;
+        }
+        .nav-links a:hover { background: #f3f3f3; }
+        .nav-links .btn-wpp {
+            background: #25d366; color: #fff; font-weight: 600;
+        }
+        .nav-links .btn-wpp:hover { background: #1fb855; }
+
+        @media (max-width: 600px) {
+            .nav-links a:not(.btn-wpp) { display: none; }
+        }
+
+        /* === HERO === */
+        .hero {
+            max-width: 1000px; margin: 40px auto 0; padding: 30px 16px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 28px; font-weight: 700; color: #222; margin-bottom: 8px;
+        }
+        .hero h1 .ig { color: #c13584; }
+        .hero p { color: #666; font-size: 14px; margin-bottom: 20px; }
+
+        .trust-pills {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px;
+        }
+        .trust-pills span {
+            background: #fff; border: 1px solid #ddd; padding: 6px 14px;
+            border-radius: 20px; font-size: 12px; color: #555;
+        }
+
+        /* === SERVIÇOS === */
+        .services { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; }
+
+        .services h2 { text-align: center; font-size: 20px; margin-bottom: 6px; color: #222; }
+        .services .sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 20px; }
+
+        .cat-tabs {
+            display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;
+        }
+        .cat-tab {
+            padding: 8px 18px; border-radius: 8px; border: 1px solid #ccc;
+            background: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+            color: #555; transition: all 0.15s;
+        }
+        .cat-tab:hover { border-color: #7c3aed; color: #7c3aed; }
+        .cat-tab.active { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+
+        .cat-section { display: none; }
+        .cat-section.active { display: block; }
+
+        .service-box {
+            background: #fff; border: 1px solid #ddd; border-radius: 12px;
+            padding: 20px; max-width: 800px; margin: 0 auto;
+        }
+        .service-box h3 {
+            font-size: 16px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+        }
+        .service-box h3 i { color: #c13584; }
+        .service-box .desc { font-size: 13px; color: #777; margin-bottom: 16px; }
+
+        .items-grid {
+            display: grid; grid-template-columns: 1fr; gap: 10px;
+        }
+        @media (min-width: 600px) {
+            .items-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .item {
+            position: relative; cursor: pointer;
+        }
+        .item-badge {
+            position: absolute; top: -7px; right: 12px;
+            font-size: 10px; font-weight: 700; padding: 2px 10px;
+            border-radius: 6px; color: #fff; z-index: 2;
+        }
+        .badge-green { background: #16a34a; }
+        .badge-pink { background: #e92066; }
+
+        .item-btn {
+            width: 100%; padding: 14px 16px; border-radius: 10px;
+            border: 1px solid #ddd; background: #fafafa;
+            display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; transition: all 0.15s; text-align: left;
+            font-family: inherit;
+        }
+        .item-btn:hover {
+            border-color: #7c3aed; background: #f5f0ff;
+            transform: scale(1.01);
+        }
+        .item-qty { font-weight: 700; font-size: 16px; color: #222; }
+        .item-type { font-size: 12px; color: #888; }
+        .item-price { font-weight: 700; font-size: 17px; color: #7c3aed; text-align: right; }
+        .item-cta { font-size: 10px; color: #aaa; text-align: right; }
+
+        /* === COMO FUNCIONA === */
+        .how {
+            max-width: 1000px; margin: 0 auto; padding: 30px 16px;
+        }
+        .steps { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 800px; margin: 0 auto; }
+        @media (min-width: 600px) { .steps { grid-template-columns: 1fr 1fr 1fr; } }
+        .step {
+            background: #fff; border: 1px solid #ddd; border-radius: 10px;
+            padding: 20px; text-align: center;
+        }
+        .step-num {
+            width: 36px; height: 36px; margin: 0 auto 10px;
+            background: #7c3aed; color: #fff; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px;
+        }
+        .step h4 { font-size: 14px; margin-bottom: 4px; }
+        .step p { font-size: 12px; color: #888; }
+
+        /* === REVIEWS === */
+        .reviews {
+            max-width: 1000px; margin: 0 auto; padding: 30px 16px;
+        }
+        .reviews-grid {
+            display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 800px; margin: 0 auto;
+        }
+        @media (min-width: 600px) { .reviews-grid { grid-template-columns: 1fr 1fr 1fr; } }
+        .review {
+            background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px;
+        }
+        .review-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .review-av {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: #e0d4f5; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: #7c3aed; font-size: 13px;
+        }
+        .review-name { font-weight: 600; font-size: 13px; }
+        .review-stars { color: #f59e0b; font-size: 12px; }
+        .review p { font-size: 12px; color: #777; line-height: 1.5; }
+
+        /* === FAQ === */
+        .faq { max-width: 800px; margin: 0 auto; padding: 30px 16px; }
+        .faq-item {
+            background: #fff; border: 1px solid #ddd; border-radius: 10px;
+            margin-bottom: 8px; overflow: hidden;
+        }
+        .faq-toggle { display: none; }
+        .faq-label {
+            display: block; padding: 14px 40px 14px 16px; font-weight: 600;
+            font-size: 13px; cursor: pointer; position: relative; color: #333;
+        }
+        .faq-label::after {
+            content: '+'; position: absolute; right: 16px; top: 50%;
+            transform: translateY(-50%); font-size: 18px; color: #7c3aed;
+            transition: transform 0.2s;
+        }
+        .faq-toggle:checked + .faq-label::after { transform: translateY(-50%) rotate(45deg); }
+        .faq-content {
+            max-height: 0; overflow: hidden; padding: 0 16px;
+            font-size: 13px; color: #666; line-height: 1.6; transition: all 0.2s;
+        }
+        .faq-toggle:checked ~ .faq-content { max-height: 200px; padding: 0 16px 14px; }
+
+        /* === FOOTER === */
+        .footer {
+            text-align: center; padding: 24px 16px;
+            border-top: 1px solid #ddd; margin-top: 20px; background: #fff;
+        }
+        .footer .f-logo { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+        .footer .f-logo i { color: #7c3aed; }
+        .footer p { font-size: 11px; color: #999; }
+        .footer a { color: #888; text-decoration: none; }
+        .footer a:hover { color: #7c3aed; }
+
+        /* === SOCIAL PROOF NOTIF === */
+        .notif {
+            position: fixed; right: 12px; top: 90px;
+            min-width: 280px; padding: 12px 16px;
+            background: #fff; border: 1px solid #ddd; border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            z-index: 9990; opacity: 0; transform: translateX(110%);
+            transition: all 0.3s; font-size: 13px;
+        }
+        .notif.show { opacity: 1; transform: translateX(0); }
+        .notif-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+        .notif-ig {
+            width: 20px; height: 20px; border-radius: 5px;
+            background: radial-gradient(circle at 30% 107%, #ffed2e 0%, #f5a327 5%, #ea3827 45%, #e121a6 60%, #285AEB 90%);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .notif-ig i { color: #fff; font-size: 11px; }
+        .notif-name { font-weight: 600; font-size: 13px; }
+        .notif-time { color: #aaa; font-size: 11px; }
+        .notif-body { color: #666; }
+        .notif-body b { color: #333; font-weight: 500; }
+
+        /* ============================================= */
+        /* ============= CHECKOUT PAGE ================ */
+        /* ============================================= */
+        .checkout-overlay {
+            display: none;
+            position: fixed; inset: 0; z-index: 99999;
+            background: #e8ecf2;
+            overflow-y: auto;
+        }
+        .checkout-overlay.open { display: block; }
+
+        .checkout-header {
+            background: #fff; border-bottom: 1px solid #ddd;
+            padding: 12px 16px; position: sticky; top: 0; z-index: 10;
+        }
+        .checkout-header-inner {
+            max-width: 700px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .checkout-back {
+            background: none; border: none; font-size: 14px; color: #7c3aed;
+            cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 4px;
+        }
+
+        .checkout-body {
+            max-width: 700px; margin: 20px auto; padding: 0 16px 40px;
+        }
+
+        /* Order summary */
+        .order-summary {
+            background: #fff; border: 1px solid #ddd; border-radius: 12px;
+            padding: 20px; margin-bottom: 20px;
+        }
+        .order-summary h3 {
+            font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+        }
+        .order-summary h3 i { color: #7c3aed; }
+        .order-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 0; border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+        .order-row:last-child { border-bottom: none; }
+        .order-row .label { color: #888; }
+        .order-row .value { font-weight: 600; color: #222; }
+        .order-total {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0 0; margin-top: 8px; border-top: 2px solid #7c3aed;
+        }
+        .order-total .label { font-weight: 700; color: #222; font-size: 15px; }
+        .order-total .value { font-weight: 800; color: #7c3aed; font-size: 22px; }
+
+        /* Info notice */
+        .info-notice {
+            background: #f0f4ff; border: 1px solid #d0d8f0;
+            border-radius: 10px; padding: 12px 16px; margin-bottom: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 13px;
+        }
+        .info-notice .left { display: flex; align-items: center; gap: 8px; color: #555; }
+        .info-notice .left i { color: #3b82f6; }
+        .info-notice .right a { color: #3b82f6; font-weight: 600; text-decoration: none; font-size: 13px; }
+
+        /* Checkout form */
+        .checkout-form {
+            background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 24px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+        .form-label {
+            display: block; font-size: 13px; font-weight: 600; color: #333;
+            margin-bottom: 6px;
+        }
+        .form-label .req { color: #e53e3e; }
+        .form-hint { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+        .form-input {
+            width: 100%; padding: 12px 14px; border: 1px solid #ddd;
+            border-radius: 8px; font-size: 14px; font-family: inherit;
+            background: #fafafa; transition: border-color 0.15s;
+            outline: none;
+        }
+        .form-input:focus { border-color: #7c3aed; background: #fff; }
+        .form-input::placeholder { color: #bbb; }
+
+        .form-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        }
+        @media (max-width: 500px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        /* Payment section */
+        .payment-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid #eee; }
+        .payment-section h4 {
+            font-size: 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+        }
+        .payment-section h4 i { color: #16a34a; }
+
+        .payment-methods { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .pay-option {
+            flex: 1; min-width: 100px; padding: 12px;
+            border: 2px solid #ddd; border-radius: 10px;
+            text-align: center; cursor: pointer; transition: all 0.15s;
+            background: #fff;
+        }
+        .pay-option:hover { border-color: #7c3aed; }
+        .pay-option.selected { border-color: #7c3aed; background: #f5f0ff; }
+        .pay-option i { font-size: 20px; display: block; margin-bottom: 4px; }
+        .pay-option .pay-label { font-size: 11px; font-weight: 600; color: #555; }
+        .pay-pix i { color: #16a34a; }
+        .pay-card i { color: #3b82f6; }
+        .pay-boleto i { color: #f59e0b; }
+
+        .pix-info {
+            background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;
+            padding: 10px 14px; font-size: 12px; color: #166534;
+            margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+        }
+        .pix-info i { color: #16a34a; }
+
+        .checkout-btn {
+            width: 100%; padding: 16px;
+            background: #7c3aed; color: #fff; border: none;
+            border-radius: 10px; font-size: 16px; font-weight: 700;
+            cursor: pointer; transition: all 0.15s;
+            font-family: inherit;
+        }
+        .checkout-btn:hover { background: #6d28d9; }
+        .checkout-btn:active { transform: scale(0.99); }
+
+        .secure-text {
+            text-align: center; margin-top: 12px;
+            font-size: 11px; color: #aaa;
+            display: flex; align-items: center; justify-content: center; gap: 4px;
+        }
+        .secure-text i { color: #16a34a; }
+
+        /* Success modal */
+        .success-modal {
+            display: none; position: fixed; inset: 0; z-index: 999999;
+            background: rgba(0,0,0,0.5); align-items: center; justify-content: center;
+        }
+        .success-modal.show { display: flex; }
+        .success-box {
+            background: #fff; border-radius: 16px; padding: 40px 30px;
+            text-align: center; max-width: 400px; width: 90%;
+        }
+        .success-box .check {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: #dcfce7; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .success-box .check i { font-size: 28px; color: #16a34a; }
+        .success-box h3 { font-size: 18px; margin-bottom: 8px; }
+        .success-box p { font-size: 13px; color: #888; margin-bottom: 20px; line-height: 1.5; }
+        .success-box button {
+            padding: 12px 32px; background: #7c3aed; color: #fff;
+            border: none; border-radius: 8px; font-size: 14px; font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Banner -->
+<div class="banner">⚡ Promoção de Julho — Descontos especiais!</div>
+
+<!-- Notification -->
+<div class="notif" id="notif">
+    <div class="notif-head">
+        <div class="notif-ig"><i class="fab fa-instagram"></i></div>
+        <span class="notif-name" id="nName">Diego S.</span>
+        <span class="notif-time" id="nTime">Agora</span>
+    </div>
+    <div class="notif-body">Comprou <b id="nQuota">seguidores para seu Instagram</b></div>
+</div>
+
+<!-- Header -->
+<header class="header">
+    <div class="header-inner">
+        <a href="#" class="logo"><i class="fas fa-bolt"></i> Seguidores <span>Rápido</span></a>
+        <div class="nav-links">
+            <a href="#servicos"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://api.whatsapp.com/send?phone=5500000000000&text=Oi preciso de ajuda" target="_blank" class="btn-wpp"><i class="fab fa-whatsapp"></i> Suporte</a>
+        </div>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>Compre Seguidores e Curtidas para seu <span class="ig"><i class="fab fa-instagram"></i> Instagram</span></h1>
+    <p>Entrega rápida, segura e sem precisar de senha. Melhor preço do Brasil!</p>
+    <div class="trust-pills">
+        <span>🔒 Sem senha</span>
+        <span>⚡ Entrega rápida</span>
+        <span>🛡️ 100% seguro</span>
+        <span>🎧 Suporte 24h</span>
+        <span>💰 Melhor preço</span>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="servicos">
+    <h2>Nossos Serviços</h2>
+    <p class="sub">Escolha o pacote ideal</p>
+
+    <div class="cat-tabs">
+        <button class="cat-tab active" data-cat="seg">👥 Seguidores</button>
+        <button class="cat-tab" data-cat="curt">❤️ Curtidas</button>
+        <button class="cat-tab" data-cat="views">▶️ Views Reels</button>
+        <button class="cat-tab" data-cat="coment">💬 Comentários</button>
+    </div>
+
+    <!-- SEGUIDORES -->
+    <div class="cat-section active" id="cat-seg">
+        <div class="service-box">
+            <h3><i class="fab fa-instagram"></i> Seguidores Instagram</h3>
+            <p class="desc">Seguidores de alta qualidade com 30 dias de garantia contra quedas.</p>
+            <div class="items-grid">
+                <div class="item"><button class="item-btn" onclick="openCheckout('500 Seguidores', 'R$ 9,90')"><div><div class="item-qty">500</div><div class="item-type">Seguidores</div></div><div><div class="item-price">R$ 9,90</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-25%</span><button class="item-btn" onclick="openCheckout('1.000 Seguidores', 'R$ 14,90')"><div><div class="item-qty">1.000</div><div class="item-type">Seguidores</div></div><div><div class="item-price">R$ 14,90</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-35%</span><button class="item-btn" onclick="openCheckout('2.000 Seguidores', 'R$ 25,90')"><div><div class="item-qty">2.000</div><div class="item-type">Seguidores</div></div><div><div class="item-price">R$ 25,90</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-pink">Mais Vendido</span><button class="item-btn" onclick="openCheckout('3.000 Seguidores', 'R$ 35,90')"><div><div class="item-qty">3.000</div><div class="item-type">Seguidores</div></div><div><div class="item-price">R$ 35,90</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-40%</span><button class="item-btn" onclick="openCheckout('5.000 Seguidores', 'R$ 49,90')"><div><div class="item-qty">5.000</div><div class="item-type">Seguidores</div></div><div><div class="item-price">R$ 49,90</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-50%</span><button class="item-btn" onclick="openCheckout('10.000 Seguidores', 'R$ 89,90')"><div><div class="item-qty">10.000</div><div class="item-type">Seguidores</div></div><div><div class="item-price">R$ 89,90</div><div class="item-cta">Comprar</div></div></button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CURTIDAS -->
+    <div class="cat-section" id="cat-curt">
+        <div class="service-box">
+            <h3><i class="fab fa-instagram"></i> Curtidas Instagram</h3>
+            <p class="desc">Curtidas com entrega imediata após pagamento.</p>
+            <div class="items-grid">
+                <div class="item"><button class="item-btn" onclick="openCheckout('150 Curtidas', 'R$ 2,50')"><div><div class="item-qty">150</div><div class="item-type">Curtidas</div></div><div><div class="item-price">R$ 2,50</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-12%</span><button class="item-btn" onclick="openCheckout('300 Curtidas', 'R$ 3,50')"><div><div class="item-qty">300</div><div class="item-type">Curtidas</div></div><div><div class="item-price">R$ 3,50</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-25%</span><button class="item-btn" onclick="openCheckout('700 Curtidas', 'R$ 7,00')"><div><div class="item-qty">700</div><div class="item-type">Curtidas</div></div><div><div class="item-price">R$ 7,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-pink">Mais Vendido</span><button class="item-btn" onclick="openCheckout('2.500 Curtidas', 'R$ 18,00')"><div><div class="item-qty">2.500</div><div class="item-type">Curtidas</div></div><div><div class="item-price">R$ 18,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-50%</span><button class="item-btn" onclick="openCheckout('4.500 Curtidas', 'R$ 30,00')"><div><div class="item-qty">4.500</div><div class="item-type">Curtidas</div></div><div><div class="item-price">R$ 30,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-60%</span><button class="item-btn" onclick="openCheckout('10.000 Curtidas', 'R$ 55,00')"><div><div class="item-qty">10.000</div><div class="item-type">Curtidas</div></div><div><div class="item-price">R$ 55,00</div><div class="item-cta">Comprar</div></div></button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEWS -->
+    <div class="cat-section" id="cat-views">
+        <div class="service-box">
+            <h3><i class="fab fa-instagram"></i> Views em Reels</h3>
+            <p class="desc">Visualizações para seus Reels com entrega garantida.</p>
+            <div class="items-grid">
+                <div class="item"><button class="item-btn" onclick="openCheckout('3.000 Views Reels', 'R$ 6,00')"><div><div class="item-qty">3.000</div><div class="item-type">Views Reels</div></div><div><div class="item-price">R$ 6,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-33%</span><button class="item-btn" onclick="openCheckout('5.000 Views Reels', 'R$ 10,00')"><div><div class="item-qty">5.000</div><div class="item-type">Views Reels</div></div><div><div class="item-price">R$ 10,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-pink">Mais Vendido</span><button class="item-btn" onclick="openCheckout('10.000 Views Reels', 'R$ 15,00')"><div><div class="item-qty">10.000</div><div class="item-type">Views Reels</div></div><div><div class="item-price">R$ 15,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-50%</span><button class="item-btn" onclick="openCheckout('50.000 Views Reels', 'R$ 40,00')"><div><div class="item-qty">50.000</div><div class="item-type">Views Reels</div></div><div><div class="item-price">R$ 40,00</div><div class="item-cta">Comprar</div></div></button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMENTÁRIOS -->
+    <div class="cat-section" id="cat-coment">
+        <div class="service-box">
+            <h3><i class="fab fa-instagram"></i> Comentários Instagram</h3>
+            <p class="desc">Comentários personalizados para aumentar seu engajamento.</p>
+            <div class="items-grid">
+                <div class="item"><button class="item-btn" onclick="openCheckout('10 Comentários', 'R$ 8,00')"><div><div class="item-qty">10</div><div class="item-type">Comentários</div></div><div><div class="item-price">R$ 8,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-20%</span><button class="item-btn" onclick="openCheckout('25 Comentários', 'R$ 16,00')"><div><div class="item-qty">25</div><div class="item-type">Comentários</div></div><div><div class="item-price">R$ 16,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-pink">Mais Vendido</span><button class="item-btn" onclick="openCheckout('50 Comentários', 'R$ 28,00')"><div><div class="item-qty">50</div><div class="item-type">Comentários</div></div><div><div class="item-price">R$ 28,00</div><div class="item-cta">Comprar</div></div></button></div>
+                <div class="item"><span class="item-badge badge-green">-40%</span><button class="item-btn" onclick="openCheckout('100 Comentários', 'R$ 48,00')"><div><div class="item-qty">100</div><div class="item-type">Comentários</div></div><div><div class="item-price">R$ 48,00</div><div class="item-cta">Comprar</div></div></button></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="how">
+    <h2 style="text-align:center; font-size:20px; margin-bottom:16px;">Como Funciona?</h2>
+    <div class="steps">
+        <div class="step"><div class="step-num">1</div><h4>Escolha o Pacote</h4><p>Selecione o serviço ideal para você.</p></div>
+        <div class="step"><div class="step-num">2</div><h4>Informe seu @</h4><p>Cole o link do perfil ou publicação.</p></div>
+        <div class="step"><div class="step-num">3</div><h4>Receba Rápido</h4><p>Entrega em minutos após pagamento.</p></div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews">
+    <h2 style="text-align:center; font-size:20px; margin-bottom:16px;">Avaliações de Clientes</h2>
+    <div class="reviews-grid">
+        <div class="review"><div class="review-head"><div class="review-av">MC</div><div><div class="review-name">Mariana C.</div><div class="review-stars">★★★★★</div></div></div><p>Comprei 3k seguidores, chegaram em 2h. Top demais!</p></div>
+        <div class="review"><div class="review-head"><div class="review-av">LS</div><div><div class="review-name">Lucas S.</div><div class="review-stars">★★★★★</div></div></div><p>Melhor site que já usei. Preço justo e entrega garantida.</p></div>
+        <div class="review"><div class="review-head"><div class="review-av">AF</div><div><div class="review-name">Ana F.</div><div class="review-stars">★★★★★</div></div></div><p>Suporte respondeu na hora pelo WhatsApp. Recomendo!</p></div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+    <h2 style="text-align:center; font-size:20px; margin-bottom:16px;">Dúvidas Frequentes</h2>
+    <div class="faq-item"><input type="checkbox" class="faq-toggle" id="f1"><label class="faq-label" for="f1">Quanto tempo leva pra chegar?</label><div class="faq-content">Geralmente começa em até 5 minutos após pagamento.</div></div>
+    <div class="faq-item"><input type="checkbox" class="faq-toggle" id="f2"><label class="faq-label" for="f2">Preciso dar minha senha?</label><div class="faq-content">Nunca! Não pedimos senha. Só precisamos do seu @ ou link.</div></div>
+    <div class="faq-item"><input type="checkbox" class="faq-toggle" id="f3"><label class="faq-label" for="f3">É seguro?</label><div class="faq-content">Sim! Métodos seguros e gradativos, sem risco para sua conta.</div></div>
+    <div class="faq-item"><input type="checkbox" class="faq-toggle" id="f4"><label class="faq-label" for="f4">Quais formas de pagamento?</label><div class="faq-content">PIX, cartão de crédito e boleto. PIX é o mais rápido!</div></div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="f-logo"><i class="fas fa-bolt"></i> Seguidores Rápido</div>
+    <p>© 2024-2026. Todos os direitos reservados.</p>
+</footer>
+
+<!-- ======================= -->
+<!-- ===== CHECKOUT ======== -->
+<!-- ======================= -->
+<div class="checkout-overlay" id="checkoutPage">
+    <div class="checkout-header">
+        <div class="checkout-header-inner">
+            <button class="checkout-back" onclick="closeCheckout()"><i class="fas fa-arrow-left"></i> Voltar</button>
+            <a href="#" class="logo" style="font-size:16px;"><i class="fas fa-bolt"></i> Seguidores <span>Rápido</span></a>
+        </div>
+    </div>
+
+    <div class="checkout-body">
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h3><i class="fas fa-shopping-cart"></i> Resumo do Pedido</h3>
+            <div class="order-row"><span class="label">Serviço</span><span class="value" id="ckProduct">-</span></div>
+            <div class="order-row"><span class="label">Plataforma</span><span class="value"><i class="fab fa-instagram" style="color:#c13584;"></i> Instagram</span></div>
+            <div class="order-total"><span class="label">Total</span><span class="value" id="ckPrice">-</span></div>
+        </div>
+
+        <!-- Info notice -->
+        <div class="info-notice">
+            <div class="left"><i class="fas fa-info-circle"></i> Seu perfil precisa estar público</div>
+            <div class="right"><a href="#" onclick="return false;">Como fazer um pedido? <i class="fas fa-question-circle"></i></a></div>
+        </div>
+
+        <!-- Form -->
+        <div class="checkout-form">
+            <div class="form-group">
+                <label class="form-label">@ do Perfil ou link da Publicação <span class="req">*</span></label>
+                <input type="text" class="form-input" id="ckPerfil" placeholder="@seu_usuario ou https://instagram.com/p/...">
+                <div class="form-hint">Confira antes de pagar — a entrega é feita neste perfil.</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Nome completo <span class="req">*</span></label>
+                <input type="text" class="form-input" id="ckNome" placeholder="Seu nome completo">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Endereço de Email <span class="req">*</span></label>
+                    <input type="email" class="form-input" id="ckEmail" placeholder="voce@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">CPF <span class="req">*</span></label>
+                    <input type="text" class="form-input" id="ckCpf" placeholder="000.000.000-00" maxlength="14">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Seu WhatsApp <span class="req">*</span></label>
+                <input type="text" class="form-input" id="ckWhatsapp" placeholder="(11) 99999-9999" maxlength="15">
+            </div>
+
+            <!-- Payment -->
+            <div class="payment-section">
+                <h4><i class="fas fa-credit-card"></i> Forma de Pagamento</h4>
+
+                <div class="payment-methods">
+                    <div class="pay-option pay-pix selected" onclick="selectPay(this, 'pix')">
+                        <i class="fas fa-qrcode"></i>
+                        <div class="pay-label">PIX</div>
+                    </div>
+                    <div class="pay-option pay-card" onclick="selectPay(this, 'card')">
+                        <i class="fas fa-credit-card"></i>
+                        <div class="pay-label">Cartão</div>
+                    </div>
+                    <div class="pay-option pay-boleto" onclick="selectPay(this, 'boleto')">
+                        <i class="fas fa-barcode"></i>
+                        <div class="pay-label">Boleto</div>
+                    </div>
+                </div>
+
+                <div class="pix-info" id="pixInfo">
+                    <i class="fas fa-bolt"></i>
+                    PIX: Pagamento instantâneo. Seu pedido é processado em segundos!
+                </div>
+            </div>
+
+            <button class="checkout-btn" onclick="finalizarPedido()">
+                <i class="fas fa-lock" style="margin-right:6px;"></i> Finalizar Pedido
+            </button>
+
+            <div class="secure-text">
+                <i class="fas fa-shield-halved"></i> Pagamento 100% seguro e criptografado
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="success-modal" id="successModal">
+    <div class="success-box">
+        <div class="check"><i class="fas fa-check"></i></div>
+        <h3>Pedido Confirmado! 🎉</h3>
+        <p>Seu pedido foi recebido com sucesso. A entrega começará em poucos minutos após a confirmação do pagamento.</p>
+        <button onclick="closeSuccess()">Voltar ao Site</button>
+    </div>
+</div>
+
+<script>
+    // === CATEGORY TABS ===
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById('cat-' + tab.dataset.cat).classList.add('active');
+        });
+    });
+
+    // === CHECKOUT ===
+    function openCheckout(product, price) {
+        document.getElementById('ckProduct').textContent = product;
+        document.getElementById('ckPrice').textContent = price;
+        document.getElementById('checkoutPage').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        window.scrollTo(0, 0);
+    }
+
+    function closeCheckout() {
+        document.getElementById('checkoutPage').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function selectPay(el, type) {
+        document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+        el.classList.add('selected');
+        document.getElementById('pixInfo').style.display = type === 'pix' ? 'flex' : 'none';
+    }
+
+    function finalizarPedido() {
+        const perfil = document.getElementById('ckPerfil').value.trim();
+        const nome = document.getElementById('ckNome').value.trim();
+        const email = document.getElementById('ckEmail').value.trim();
+        const cpf = document.getElementById('ckCpf').value.trim();
+        const whatsapp = document.getElementById('ckWhatsapp').value.trim();
+
+        if (!perfil || !nome || !email || !cpf || !whatsapp) {
+            alert('Preencha todos os campos obrigatórios!');
+            return;
+        }
+
+        document.getElementById('successModal').classList.add('show');
+    }
+
+    function closeSuccess() {
+        document.getElementById('successModal').classList.remove('show');
+        closeCheckout();
+        // Limpar campos
+        ['ckPerfil','ckNome','ckEmail','ckCpf','ckWhatsapp'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+    }
+
+    // === CPF MASK ===
+    document.getElementById('ckCpf').addEventListener('input', function(e) {
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length > 11) v = v.slice(0, 11);
+        if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+        else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+        else if (v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+        e.target.value = v;
+    });
+
+    // === PHONE MASK ===
+    document.getElementById('ckWhatsapp').addEventListener('input', function(e) {
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length > 11) v = v.slice(0, 11);
+        if (v.length > 6) v = v.replace(/(\d{2})(\d{5})(\d{1,4})/, '($1) $2-$3');
+        else if (v.length > 2) v = v.replace(/(\d{2})(\d{1,5})/, '($1) $2');
+        e.target.value = v;
+    });
+
+    // === SOCIAL PROOF ===
+    const notif = document.getElementById('notif');
+    const names = ["Diego S.", "Carla L.", "Ana P.", "Lucas M.", "Bruna F.", "Thiago M.", "Fernanda A.", "João S.", "Maria G.", "Pedro C.", "Rafael T.", "Amanda D.", "Gustavo M.", "Larissa S.", "Marcos F.", "Juliana A.", "Bruno P.", "Letícia C.", "Henrique N.", "Bianca S."];
+    const times = ["Agora", "5min", "10min", "Agora", "15min", "Agora", "30min", "1h"];
+    const quotas = ["seguidores para seu", "curtidas para publicação do", "views em reels para seu"];
+    let notifActive = false;
+
+    function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function showNotif() {
+        if (notifActive) return;
+        notifActive = true;
+        document.getElementById('nName').textContent = rand(names);
+        document.getElementById('nTime').textContent = rand(times);
+        document.getElementById('nQuota').textContent = rand(quotas) + ' Instagram';
+        notif.classList.add('show');
+        setTimeout(() => { notif.classList.remove('show'); notifActive = false; scheduleNotif(); }, 5000);
+    }
+
+    function scheduleNotif() {
+        setTimeout(showNotif, 8000 + Math.random() * 12000);
+    }
+
+    scheduleNotif();
+</script>
+
+</body>
+</html>
